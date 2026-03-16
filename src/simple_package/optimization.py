@@ -24,19 +24,6 @@ class BoilerOptimizer:
         if self.boiler.ramp_max is not None:
             constraints.extend(ramping_limits(self.power, self.boiler.ramp_max, self.hours))
         
-        # Q4 TES INTEGRATION - SOLUTION:
-        # if self.tes is not None:
-        #     from .constraints import storage_limits, storage_dynamics, energy_balance
-        #     self.storage = cp.Variable(self.hours)
-        #     self.charge = cp.Variable(self.hours)
-        #     self.discharge = cp.Variable(self.hours)
-        #     constraints.extend(storage_limits(self.storage, self.charge, self.discharge, 
-        #                                      self.tes.s_min, self.tes.s_max))
-        #     constraints.extend(storage_dynamics(self.storage, self.charge, self.discharge,
-        #                                        self.tes.s_initial, self.hours))
-        #     constraints.extend(energy_balance(self.power, self.discharge, self.charge,
-        #                                      self.heat_demand, self.boiler.efficiency, self.hours))
-        
         objective = self.set_objective()
         
         return cp.Problem(cp.Maximize(objective), constraints)
@@ -59,7 +46,4 @@ class BoilerOptimizer:
         }
     
     def set_objective(self):
-        # SOLUTION:
-        # revenue_coefficients = self.market.steam_price * self.boiler.efficiency - self.market.electricity_prices
-        # return cp.sum(cp.multiply(revenue_coefficients, self.power))
         pass
